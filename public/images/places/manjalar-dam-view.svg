@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Manjalar Dam View / Yellow River Dam View image">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#243a2f"/><stop offset=".58" stop-color="#8da36b"/><stop offset="1" stop-color="#e7d8b5"/></linearGradient>
+    <radialGradient id="mist" cx="72%" cy="22%" r="62%"><stop stop-color="#ffffff" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect width="960" height="540" fill="url(#mist)"/>
+  <path d="M0 320 C 160 228 260 375 430 290 C 610 200 720 360 960 275 L960 540 L0 540Z" fill="#243a2f" opacity="0.22"/><path d="M0 359 C 160 267 260 414 430 329 C 610 239 720 399 960 314 L960 540 L0 540Z" fill="#8da36b" opacity="0.36"/><path d="M0 410 C 160 318 260 465 430 380 C 610 290 720 450 960 365 L960 540 L0 540Z" fill="#e7d8b5" opacity="0.5"/><path d="M0 462 C 160 370 260 517 430 432 C 610 342 720 502 960 417 L960 540 L0 540Z" fill="#243a2f" opacity="0.64"/>
+  <circle cx="745" cy="155" r="76" fill="#e7d8b5" opacity=".42"/><path d="M625 360 720 230l70 92 38-52 88 90Z" fill="#ffffff" opacity=".82"/>
+  <rect width="960" height="540" fill="#000" opacity=".18"/>
+  <rect x="34" y="48" width="610" height="344" rx="26" fill="#10251e" opacity=".36"/>
+  <text x="56" y="106" fill="#f6f0df" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">VIEWPOINT</text>
+  <text x="56" y="190" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800"><tspan x="56" dy="0">Manjalar Dam View /</tspan><tspan x="56" dy="48">Yellow River Dam View</tspan></text>
+  <text x="56" y="456" fill="#f6f0df" opacity=".88" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Kodaikanal travel guide</text>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".7"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Woody's Cafeteria image">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#243a2f"/><stop offset=".58" stop-color="#8da36b"/><stop offset="1" stop-color="#e7d8b5"/></linearGradient>
+    <radialGradient id="mist" cx="72%" cy="22%" r="62%"><stop stop-color="#ffffff" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect width="960" height="540" fill="url(#mist)"/>
+  <path d="M0 314 C 160 222 260 369 430 284 C 610 194 720 354 960 269 L960 540 L0 540Z" fill="#243a2f" opacity="0.22"/><path d="M0 369 C 160 277 260 424 430 339 C 610 249 720 409 960 324 L960 540 L0 540Z" fill="#8da36b" opacity="0.36"/><path d="M0 396 C 160 304 260 451 430 366 C 610 276 720 436 960 351 L960 540 L0 540Z" fill="#e7d8b5" opacity="0.5"/><path d="M0 450 C 160 358 260 505 430 420 C 610 330 720 490 960 405 L960 540 L0 540Z" fill="#243a2f" opacity="0.64"/>
+  <circle cx="720" cy="190" r="88" fill="#ffffff" opacity=".78"/><circle cx="720" cy="190" r="56" fill="none" stroke="#e7d8b5" stroke-width="14" opacity=".9"/><path d="M640 318c65-30 123-30 188 0" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+  <rect width="960" height="540" fill="#000" opacity=".18"/>
+  <rect x="34" y="48" width="610" height="344" rx="26" fill="#10251e" opacity=".36"/>
+  <text x="56" y="106" fill="#f6f0df" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">FAST FOOD</text>
+  <text x="56" y="190" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800"><tspan x="56" dy="0">Woody's Cafeteria</tspan></text>
+  <text x="56" y="456" fill="#f6f0df" opacity=".88" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Kodaikanal travel guide</text>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".7"/>
+</svg>

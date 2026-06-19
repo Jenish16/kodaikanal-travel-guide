@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Kodaikanal Solar Observatory Museum image">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1f4d3a"/><stop offset=".58" stop-color="#2f7f9f"/><stop offset="1" stop-color="#c08a37"/></linearGradient>
+    <radialGradient id="mist" cx="72%" cy="22%" r="62%"><stop stop-color="#ffffff" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect width="960" height="540" fill="url(#mist)"/>
+  <path d="M0 329 C 160 233 260 384 430 299 C 610 209 720 369 960 284 L960 540 L0 540Z" fill="#1f4d3a" opacity="0.22"/><path d="M0 368 C 160 272 260 423 430 338 C 610 248 720 408 960 323 L960 540 L0 540Z" fill="#2f7f9f" opacity="0.36"/><path d="M0 421 C 160 325 260 476 430 391 C 610 301 720 461 960 376 L960 540 L0 540Z" fill="#c08a37" opacity="0.5"/><path d="M0 465 C 160 369 260 520 430 435 C 610 345 720 505 960 420 L960 540 L0 540Z" fill="#1f4d3a" opacity="0.64"/>
+  <circle cx="745" cy="155" r="76" fill="#c08a37" opacity=".42"/><path d="M625 360 720 230l70 92 38-52 88 90Z" fill="#edf2ef" opacity=".82"/>
+  <rect width="960" height="540" fill="#000" opacity=".18"/>
+  <rect x="34" y="48" width="610" height="344" rx="26" fill="#10251e" opacity=".36"/>
+  <text x="56" y="106" fill="#f6f0df" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">MUSEUM</text>
+  <text x="56" y="190" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800"><tspan x="56" dy="0">Kodaikanal Solar</tspan><tspan x="56" dy="48">Observatory Museum</tspan></text>
+  <text x="56" y="456" fill="#f6f0df" opacity=".88" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Kodaikanal travel guide</text>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".7"/>
+</svg>

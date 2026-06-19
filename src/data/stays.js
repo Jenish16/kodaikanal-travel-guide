@@ -1,0 +1,50 @@
+export const stays = [
+  {
+    id: "lakshmi-illam",
+    name: "Lakshmi Illam, 2BR Hillside Villa - First Floor",
+    dates: "26-27 June 2026",
+    night: "Night 1",
+    area: "Kodaikanal town hillside",
+    why: "Fits after the Bangalore drive, Silver Cascade, a town cafe and Coaker's Walk without pushing into remote roads after dark.",
+    address: "Lakshmi Illam, Kodaikanal, Tamil Nadu",
+    bookingLink: "https://www.airbnb.co.in/rooms/639457280131961231?source_impression_id=p3_1781587591_P3gm75SrojQBpMAs",
+    latitude: 10.241,
+    longitude: 77.49,
+    image: "/images/stays/lakshmi-illam.jpg",
+    googleMapsQuery: "Lakshmi Illam Kodaikanal",
+    parkingNote: "Confirm exact parking approach and first-floor access with the host before arrival.",
+    checklist: ["Message host with ETA", "Confirm parking", "Save booking offline", "Check hot water and keys"]
+  },
+  {
+    id: "westwood-kookal",
+    name: "The Westwood Kookal",
+    dates: "27-28 June 2026",
+    night: "Night 2",
+    area: "Kookal",
+    why: "Places the quiet countryside night after Poombarai and Mannavanur, with no need to return to town.",
+    address: "The Westwood Kookal Road, Kookal, Tamil Nadu 624101, Kookal, Kodaikanal",
+    bookingLink: "",
+    latitude: 10.355,
+    longitude: 77.373,
+    image: "/images/stays/westwood-kookal.jpg",
+    googleMapsQuery: "The Westwood Kookal Road Kookal Tamil Nadu 624101",
+    parkingNote: "Avoid arriving after dark; confirm the final road condition with the property on the morning of check-in.",
+    checklist: ["Call property before leaving Mannavanur", "Confirm dinner options", "Check final approach road", "Park facing easy exit"]
+  },
+  {
+    id: "kodai-santhi-villa",
+    name: "Kodai Santhi Villa - First Floor",
+    dates: "28-29 June 2026",
+    night: "Night 3",
+    area: "Kodaikanal town / hillside",
+    why: "Works after Pine Forest and Guna Cave while keeping the final morning close to Vattakanal and town exits.",
+    address: "Kodai Santhi Villa, Kodaikanal, Tamil Nadu",
+    bookingLink: "https://www.airbnb.co.in/rooms/1137660670982947569?source_impression_id=p3_1781598612_P3ysw1q4fQXiTJjv",
+    latitude: 10.229,
+    longitude: 77.488,
+    image: "/images/stays/kodai-santhi-villa.jpg",
+    googleMapsQuery: "Kodai Santhi Villa Kodaikanal",
+    parkingNote: "Ask the host about approach width, parking spot and any rain-related instructions.",
+    checklist: ["Message host after leaving Guna Cave", "Confirm parking", "Save checkout instructions", "Keep bags ready for early departure"]
+  }
+];

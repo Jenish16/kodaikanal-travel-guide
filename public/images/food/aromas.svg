@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Aromas of Kodai image">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#33483f"/><stop offset=".58" stop-color="#7c9b72"/><stop offset="1" stop-color="#b98946"/></linearGradient>
+    <radialGradient id="mist" cx="72%" cy="22%" r="62%"><stop stop-color="#ffffff" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect width="960" height="540" fill="url(#mist)"/>
+  <path d="M0 314 C 160 206 260 369 430 284 C 610 194 720 354 960 269 L960 540 L0 540Z" fill="#33483f" opacity="0.22"/><path d="M0 365 C 160 257 260 420 430 335 C 610 245 720 405 960 320 L960 540 L0 540Z" fill="#7c9b72" opacity="0.36"/><path d="M0 398 C 160 290 260 453 430 368 C 610 278 720 438 960 353 L960 540 L0 540Z" fill="#b98946" opacity="0.5"/><path d="M0 450 C 160 342 260 505 430 420 C 610 330 720 490 960 405 L960 540 L0 540Z" fill="#33483f" opacity="0.64"/>
+  <circle cx="720" cy="190" r="88" fill="#f2efe6" opacity=".78"/><circle cx="720" cy="190" r="56" fill="none" stroke="#b98946" stroke-width="14" opacity=".9"/><path d="M640 318c65-30 123-30 188 0" stroke="#f2efe6" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+  <rect width="960" height="540" fill="#000" opacity=".18"/>
+  <rect x="34" y="48" width="610" height="344" rx="26" fill="#10251e" opacity=".36"/>
+  <text x="56" y="106" fill="#f6f0df" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">MULTICUISINE</text>
+  <text x="56" y="190" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800"><tspan x="56" dy="0">Aromas of Kodai</tspan></text>
+  <text x="56" y="456" fill="#f6f0df" opacity=".88" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Kodaikanal travel guide</text>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".7"/>
+</svg>

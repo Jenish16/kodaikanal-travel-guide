@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Bistro 1845 image">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1b3a35"/><stop offset=".58" stop-color="#5f8468"/><stop offset="1" stop-color="#d7a94d"/></linearGradient>
+    <radialGradient id="mist" cx="72%" cy="22%" r="62%"><stop stop-color="#ffffff" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect width="960" height="540" fill="url(#mist)"/>
+  <path d="M0 313 C 160 209 260 368 430 283 C 610 193 720 353 960 268 L960 540 L0 540Z" fill="#1b3a35" opacity="0.22"/><path d="M0 356 C 160 252 260 411 430 326 C 610 236 720 396 960 311 L960 540 L0 540Z" fill="#5f8468" opacity="0.36"/><path d="M0 415 C 160 311 260 470 430 385 C 610 295 720 455 960 370 L960 540 L0 540Z" fill="#d7a94d" opacity="0.5"/><path d="M0 451 C 160 347 260 506 430 421 C 610 331 720 491 960 406 L960 540 L0 540Z" fill="#1b3a35" opacity="0.64"/>
+  <circle cx="720" cy="190" r="88" fill="#f6f0df" opacity=".78"/><circle cx="720" cy="190" r="56" fill="none" stroke="#d7a94d" stroke-width="14" opacity=".9"/><path d="M640 318c65-30 123-30 188 0" stroke="#f6f0df" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+  <rect width="960" height="540" fill="#000" opacity=".18"/>
+  <rect x="34" y="48" width="610" height="344" rx="26" fill="#10251e" opacity=".36"/>
+  <text x="56" y="106" fill="#f6f0df" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">PREMIUM DINING / BAR</text>
+  <text x="56" y="190" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800"><tspan x="56" dy="0">Bistro 1845</tspan></text>
+  <text x="56" y="456" fill="#f6f0df" opacity=".88" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Kodaikanal travel guide</text>
+  <rect width="960" height="540" filter="url(#grain)" opacity=".7"/>
+</svg>
