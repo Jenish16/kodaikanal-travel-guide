@@ -10,7 +10,7 @@ export function FoodGuide({ foodPlaces, origin }) {
 
   const filtered = useMemo(() => {
     return foodPlaces
-      .filter((food) => `${food.name} ${food.cuisine} ${food.recommendedUse}`.toLowerCase().includes(query.toLowerCase()))
+      .filter((food) => `${food.name} ${food.cuisine} ${food.recommendedUse} ${(food.bestDishes || []).join(" ")}`.toLowerCase().includes(query.toLowerCase()))
       .filter((food) => active === "All" || food.tags.includes(active))
       .sort((a, b) => (a.status === "Temporarily closed") - (b.status === "Temporarily closed") || b.rating - a.rating);
   }, [foodPlaces, query, active]);
@@ -50,6 +50,18 @@ export function FoodGuide({ foodPlaces, origin }) {
                 <span>{food.cuisine}</span>
                 <span>{food.daySuggestion}</span>
               </div>
+              {food.bestDishes?.length > 0 && (
+                <div className="rounded-2xl bg-fern/70 p-3">
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-moss">Veg picks</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {food.bestDishes.map((dish) => (
+                      <span key={dish} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-forest shadow-sm ring-1 ring-forest/10">
+                        {dish}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
               {food.note && (
                 <p className={`inline-flex gap-2 rounded-2xl p-3 text-sm font-semibold ${food.status ? "bg-red-50 text-red-800" : "bg-amber/10 text-bark"}`}>
                   <AlertTriangle className="h-5 w-5 shrink-0" /> {food.note}

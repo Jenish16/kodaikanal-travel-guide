@@ -148,6 +148,18 @@ function TimelineStop({ stop, stopKey, foodById, selectedFoodId, onSelectFood })
             <p className="font-bold text-bark">{selectedFood.name}</p>
             <p>{selectedFood.recommendedUse}</p>
             <p className="mt-1">{selectedFood.cuisine} · {selectedFood.price || "Check menu"} · {selectedFood.reviews.toLocaleString()} reviews</p>
+            {selectedFood.bestDishes?.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-moss">Veg picks</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {selectedFood.bestDishes.map((dish) => (
+                    <span key={dish} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-forest shadow-sm ring-1 ring-forest/10">
+                      {dish}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="mt-3 flex flex-wrap gap-2">
               <DirectionsButton place={selectedFood} label="Directions" />
               <a href="#food" className="rounded-full bg-white px-3 py-2 text-sm font-bold text-forest shadow-sm hover:bg-cloud">
