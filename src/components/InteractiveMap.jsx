@@ -66,7 +66,15 @@ export function InteractiveMap({ places, foodPlaces, stays, userLocation, setUse
       const day = Number(filter.replace("Day ", ""));
       const route = itinerary.find((item) => item.day === day);
       const stopIds = new Set(route?.stops.map((stop) => stop.placeId).filter(Boolean) || []);
-      return allMarkers.filter((item) => item.group !== "place" ? item.day === day : stopIds.has(item.id));
+      return allMarkers.filter((item) => {
+        if (item.group === "place") {
+          return item.day === day || item.suggestedDays?.includes(day) || stopIds.has(item.id);
+        }
+        if (item.group === "food") {
+          return item.day === "Any town day" || String(item.day).includes(`Day ${day}`);
+        }
+        return item.group === "stay" && item.day === `Night ${day}`;
+      });
     }
     return allMarkers;
   }, [allMarkers, filter]);
@@ -77,6 +85,7 @@ export function InteractiveMap({ places, foodPlaces, stays, userLocation, setUse
     const placeById = Object.fromEntries(places.map((place) => [place.id, place]));
     const route = itinerary.find((item) => item.day === day);
     return route?.stops
+      .filter((stop) => !stop.optional)
       .map((stop) => placeById[stop.placeId])
       .filter((place) => place?.latitude && place?.longitude)
       .map((place) => [place.latitude, place.longitude]) || [];
@@ -144,7 +153,10 @@ export function InteractiveMap({ places, foodPlaces, stays, userLocation, setUse
                   <strong>{item.name}</strong>
                   <p>{item.rating ? `${item.rating}${item.reviews ? ` · ${item.reviews.toLocaleString()} reviews` : ""}` : "Local stop"}</p>
                   <p>{item.shortDescription}</p>
-                  <p>{typeof item.day === "number" ? `Itinerary Day ${item.day}` : item.day}</p>
+                  <p>{typeof item.day === "number" ? `Primary itinerary Day ${item.day}` : item.day}</p>
+                  {item.suggestedDays?.some((day) => day !== item.day) && (
+                    <p>Also possible on {item.suggestedDays.filter((day) => day !== item.day).map((day) => `Day ${day}`).join(" / ")}</p>
+                  )}
                   {distance && <p>Approximately {distance.toFixed(1)} km away straight-line distance.</p>}
                   <a href={directionsUrl(item, userLocation)} target="_blank" rel="noreferrer">Directions</a>
                 </div>

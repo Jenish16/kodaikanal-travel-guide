@@ -22,7 +22,5 @@ export const practicalGuide = {
     "Do not swim at unsafe waterfalls",
     "Keep valuables out of sight inside the car",
     "Do not rely only on mobile signal in remote areas"
-  ],
-  disclaimer:
-    "Ratings, opening hours, access rules, road conditions and business status can change. Confirm important details before travelling."
+  ]
 };

@@ -1,8 +1,8 @@
-import { Bed, Car, ChevronDown, Circle, Clock, Coffee, Home, MapPin, Route, Utensils } from "lucide-react";
+import { Bed, Car, ChevronDown, Circle, Clock, Coffee, Home, Route, Utensils } from "lucide-react";
 import { useState } from "react";
-import { directionsUrl } from "../utils/maps";
+import { dayRouteUrl } from "../utils/maps";
 import { Badge } from "./PlaceCard";
-import { CopyButton, DirectionsButton, ExternalButton } from "./Buttons";
+import { CopyButton, DirectionsButton } from "./Buttons";
 
 export function Itinerary({ itinerary, places, foodPlaces, stays, openPlace, mealSelections, setMealSelections }) {
   const [selectedDay, setSelectedDay] = useState(1);
@@ -47,6 +47,15 @@ export function Itinerary({ itinerary, places, foodPlaces, stays, openPlace, mea
                     <p className="inline-flex items-center gap-2 font-bold text-forest"><Route className="h-5 w-5" /> Route</p>
                     <p className="mt-2 leading-7 text-forest/80">{day.route}</p>
                     <p className="mt-3 text-sm leading-6 text-forest/70">{day.flow}</p>
+                    <a
+                      href={dayRouteUrl(day.routePoints)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-black text-white shadow-sm transition hover:bg-[#173a2c]"
+                    >
+                      <Route className="h-4 w-4" /> Open Day Route in Google Maps
+                    </a>
+                    <p className="mt-2 text-xs font-semibold leading-5 text-forest/65">Uses main route stops only. Optional stops can be opened separately.</p>
                   </div>
                   {stay && (
                     <div className="rounded-3xl bg-cloud p-5 ring-1 ring-forest/10">
@@ -55,7 +64,6 @@ export function Itinerary({ itinerary, places, foodPlaces, stays, openPlace, mea
                       <p className="mt-2 text-sm text-forest/75">{stay.dates}</p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <DirectionsButton place={stay} label="Map" />
-                        {stay.bookingLink && <ExternalButton href={stay.bookingLink}>Booking</ExternalButton>}
                       </div>
                     </div>
                   )}
@@ -63,18 +71,27 @@ export function Itinerary({ itinerary, places, foodPlaces, stays, openPlace, mea
                 <ol className="mt-6 space-y-3">
                   {day.stops.map((stop, index) => {
                     const place = stop.placeId ? placeById[stop.placeId] : null;
+                    const food = stop.foodId ? foodById[stop.foodId] : null;
                     const stopKey = `day-${day.day}-stop-${index}`;
                     return (
-                      <li key={`${day.day}-${index}`} className="grid grid-cols-[auto_1fr] gap-3 rounded-2xl border border-forest/10 bg-cloud/70 p-4">
+                      <li
+                        key={`${day.day}-${index}`}
+                        className={`grid grid-cols-[auto_1fr] gap-3 rounded-2xl border p-4 ${stop.optional ? "border-amber/25 bg-amber/5" : "border-forest/10 bg-cloud/70"}`}
+                      >
                         <span className="mt-1 text-forest" aria-hidden="true">
                           <Circle className="h-6 w-6" />
                         </span>
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-black text-bark">{place ? place.name : stop.label}</p>
+                            <p className="font-black text-bark">{place?.name || food?.name || stop.label}</p>
                             {stop.optional && <Badge tone="amber">Optional</Badge>}
                             {place?.mustVisit && <Badge>Must Visit</Badge>}
                           </div>
+                          {stop.optional && (
+                            <p className="mt-2 text-sm font-bold leading-6 text-amber-800">
+                              Optional · {stop.optionalNote || "Add only if time, weather and energy permit."}
+                            </p>
+                          )}
                           {place ? (
                             <>
                               <p className="mt-1 text-sm leading-6 text-forest/70">{place.shortDescription}</p>
@@ -82,10 +99,24 @@ export function Itinerary({ itinerary, places, foodPlaces, stays, openPlace, mea
                                 <button type="button" onClick={() => openPlace(place)} className="rounded-full border border-forest/20 px-3 py-2 text-sm font-bold text-forest hover:bg-fern">
                                   Details
                                 </button>
-                                <a href={directionsUrl(place)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest px-3 py-2 text-sm font-bold text-white">
-                                  <MapPin className="h-4 w-4" /> Directions
-                                </a>
+                                <DirectionsButton place={place} />
                                 <CopyButton value={place.name} label="Copy" />
+                              </div>
+                            </>
+                          ) : food ? (
+                            <>
+                              <p className="mt-1 text-sm leading-6 text-forest/70">{food.recommendedUse}</p>
+                              {food.bestDishes?.length > 0 && (
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                  {food.bestDishes.map((dish) => (
+                                    <span key={dish} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-forest shadow-sm ring-1 ring-forest/10">{dish}</span>
+                                  ))}
+                                </div>
+                              )}
+                              <div className="mt-3 flex flex-wrap gap-2">
+                                <a href="#food" className="rounded-full border border-forest/20 px-3 py-2 text-sm font-bold text-forest hover:bg-fern">Details</a>
+                                <DirectionsButton place={food} />
+                                <CopyButton value={food.name} label="Copy" />
                               </div>
                             </>
                           ) : (

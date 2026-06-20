@@ -17,7 +17,12 @@ export function ExplorePlaces({ places, openPlace, origin }) {
       .filter((place) => `${place.name} ${place.category} ${place.shortDescription}`.toLowerCase().includes(search.toLowerCase()))
       .filter((place) => category === "All" || place.category === category)
       .filter((place) => visitType === "All" || (visitType === "Must Visit" ? place.mustVisit : place.optional))
-      .filter((place) => day === "All" || String(place.day || "Guide") === day)
+      .filter((place) => {
+        if (day === "All") return true;
+        if (day === "Guide") return !place.day && !place.suggestedDays?.length;
+        const selectedDay = Number(day);
+        return place.day === selectedDay || place.suggestedDays?.includes(selectedDay);
+      })
       .filter((place) => crowd === "All" || place.crowdLevel?.toLowerCase().includes(crowd.toLowerCase()))
       .sort((a, b) => {
         if (sort === "rating") return (b.rating || 0) - (a.rating || 0);

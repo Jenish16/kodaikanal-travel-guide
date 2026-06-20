@@ -7,6 +7,7 @@ import { imageSearchUrl } from "../utils/maps";
 export function PlaceModal({ place, onClose, origin }) {
   if (!place) return null;
   const photoReferenceUrl = imageSearchUrl(place.googleMapsQuery || `${place.name} Kodaikanal`);
+  const alsoPossibleDays = (place.suggestedDays || []).filter((day) => day !== place.day);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/50 p-0 md:items-center md:p-6" role="dialog" aria-modal="true" aria-labelledby="place-title">
@@ -47,7 +48,11 @@ export function PlaceModal({ place, onClose, origin }) {
               <div><dt className="font-bold text-bark">Crowd</dt><dd>{place.crowdLevel}</dd></div>
               <div><dt className="font-bold text-bark">Best time</dt><dd>{place.bestTime}</dd></div>
               <div><dt className="font-bold text-bark">Weather</dt><dd>{place.weatherDependency}</dd></div>
-              <div><dt className="font-bold text-bark">Itinerary</dt><dd>{place.day ? `Day ${place.day}` : "Guide only"}</dd></div>
+              <div>
+                <dt className="font-bold text-bark">Itinerary</dt>
+                <dd>{place.day ? `Primary Day ${place.day}` : "Guide only"}</dd>
+                {alsoPossibleDays.length > 0 && <dd className="mt-1">Also possible on {alsoPossibleDays.map((day) => `Day ${day}`).join(" / ")}</dd>}
+              </div>
             </dl>
             <div className="grid gap-4 md:grid-cols-2">
               <InfoList title="Pros" items={place.pros} />
@@ -56,19 +61,6 @@ export function PlaceModal({ place, onClose, origin }) {
             <div className="rounded-2xl bg-white p-4 text-sm leading-6 text-forest/75 ring-1 ring-forest/10">
               <p><strong className="text-bark">Road access:</strong> {place.roadAccess}</p>
               <p className="mt-2"><strong className="text-bark">Parking:</strong> {place.parking}</p>
-            </div>
-            <div className="rounded-2xl bg-fern/55 p-4 text-sm leading-6 text-forest/75">
-              <p className="font-bold text-bark">Photo reference</p>
-              <p className="mt-1">Opens Google Images for this place. Use it as a visual reference only; verify image rights before reusing any photo.</p>
-              <a
-                href={photoReferenceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-forest shadow-sm transition hover:bg-cloud"
-              >
-                View Google image references
-                <ExternalLink className="h-4 w-4" />
-              </a>
             </div>
             <div className="flex flex-wrap gap-2">
               <DirectionsButton place={place} origin={origin} label="Navigate from my location" />

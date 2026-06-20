@@ -1,4 +1,4 @@
-import { Clock, MapPin, Star } from "lucide-react";
+import { Clock, MapPin, Star, Users } from "lucide-react";
 import { DirectionsButton } from "./Buttons";
 import { PlaceImage } from "./PlaceImage";
 
@@ -13,6 +13,8 @@ export function Badge({ children, tone = "green" }) {
 }
 
 export function PlaceCard({ place, onDetails, origin, layout = "grid" }) {
+  const alsoPossibleDays = (place.suggestedDays || []).filter((day) => day !== place.day);
+
   return (
     <article className={`overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-forest/10 ${layout === "list" ? "md:flex" : ""}`}>
       <PlaceImage place={place} className={layout === "list" ? "h-56 md:h-auto md:w-72" : "h-56"} />
@@ -30,9 +32,16 @@ export function PlaceCard({ place, onDetails, origin, layout = "grid" }) {
         <div className="grid grid-cols-2 gap-3 text-sm text-forest/80">
           <span className="inline-flex items-center gap-2"><Star className="h-4 w-4 fill-amber text-amber" />{place.rating || "Local"} {place.reviews ? `(${place.reviews.toLocaleString()})` : ""}</span>
           <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4" />{place.duration}</span>
-          <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />Day {place.day || "Guide"}</span>
-          <span>{place.crowdLevel}</span>
+          <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />{place.day ? `Primary Day ${place.day}` : "Guide only"}</span>
+          <span className="inline-flex items-center gap-2">
+            <Users className="h-4 w-4 shrink-0" /> {place.crowdLevel}
+          </span>
         </div>
+        {alsoPossibleDays.length > 0 && (
+          <p className="rounded-2xl bg-amber/10 px-3 py-2 text-sm font-bold text-bark">
+            Also possible on {alsoPossibleDays.map((day) => `Day ${day}`).join(" / ")}
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
           <button
             type="button"

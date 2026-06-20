@@ -32,11 +32,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-5 max-w-7xl px-4 md:px-6">
-        <p className="rounded-3xl border border-amber/25 bg-amber/10 p-4 text-sm font-semibold text-bark">
-          Mountain weather can change quickly. Opening hours, road conditions and visibility should be checked before travelling.
-        </p>
-      </div>
     </section>
   );
 }

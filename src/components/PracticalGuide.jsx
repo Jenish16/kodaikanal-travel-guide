@@ -1,4 +1,4 @@
-import { AlertTriangle, Car, CloudRain, ShieldCheck } from "lucide-react";
+import { Car, CloudRain, ShieldCheck } from "lucide-react";
 import { practicalGuide } from "../data/practicalGuide";
 
 const sections = [
@@ -19,9 +19,6 @@ export function PracticalGuide() {
           </ul>
         </article>
       ))}
-      <div className="rounded-3xl border border-amber/25 bg-amber/10 p-5 lg:col-span-3">
-        <p className="flex gap-3 font-bold text-bark"><AlertTriangle className="h-6 w-6 shrink-0" /> {practicalGuide.disclaimer}</p>
-      </div>
     </div>
   );
 }

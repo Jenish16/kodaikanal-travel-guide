@@ -16,7 +16,6 @@ import { places } from "./data/places";
 import { stays } from "./data/stays";
 
 function App() {
-  const [checkedPacking, setCheckedPacking] = useState([]);
   const [mealSelections, setMealSelections] = useState({});
   const [userLocation, setUserLocation] = useState(null);
   const [selectedPlace, setSelectedPlace] = useState(null);
@@ -44,7 +43,7 @@ function App() {
             setMealSelections={setMealSelections}
           />
           <div className="mt-8">
-            <Checklist items={packingChecklist} checked={checkedPacking} setChecked={setCheckedPacking} />
+            <Checklist items={packingChecklist} />
           </div>
         </Section>
         <Section
@@ -67,7 +66,7 @@ function App() {
           id="map"
           eyebrow="Offline-friendly data, online tiles"
           title="Interactive Map"
-          description="All core guide data is bundled locally. The map uses Leaflet and OpenStreetMap tiles without API keys; content remains visible if tiles fail."
+          description="Browse itinerary stops, food options and booked stays on the interactive Leaflet map."
         >
           <InteractiveMap places={places} foodPlaces={foodPlaces} stays={stays} userLocation={userLocation} setUserLocation={setUserLocation} />
         </Section>
@@ -92,7 +91,6 @@ function App() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xl font-black">Kodaikanal Travel Guide</p>
-            <p className="mt-1 text-white/70">Static React guide for GitHub Pages. No backend, no API keys, no tracking.</p>
           </div>
           <button type="button" onClick={() => window.print()} className="rounded-full bg-white px-5 py-3 font-black text-forest">
             Printable itinerary

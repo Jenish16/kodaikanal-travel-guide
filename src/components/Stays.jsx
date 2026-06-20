@@ -1,5 +1,5 @@
 import { Car, ClipboardCheck, Home } from "lucide-react";
-import { CopyButton, DirectionsButton, ExternalButton } from "./Buttons";
+import { CopyButton, DirectionsButton } from "./Buttons";
 import { PlaceImage } from "./PlaceImage";
 
 export function Stays({ stays }) {
@@ -30,8 +30,6 @@ export function Stays({ stays }) {
             <div className="flex flex-wrap gap-2">
               <DirectionsButton place={stay} label="Map" />
               <CopyButton value={stay.address} label="Copy address" />
-              {stay.bookingLink && <CopyButton value={stay.bookingLink} label="Copy booking" />}
-              {stay.bookingLink && <ExternalButton href={stay.bookingLink}>Booking</ExternalButton>}
             </div>
             <p className="text-sm font-semibold text-forest/70">Contact-host reminder: confirm parking, road approach and check-in timing before leaving the previous stop.</p>
           </div>
